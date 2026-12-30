@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Block all cleartext (plaintext HTTP) traffic and trust only system CAs.
+         Android Auto raw TCP sockets for local Wi-Fi Direct / Hotspot / Dev Mode
+         use java.net.Socket with AAP TLS 1.2 and are unaffected. -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
